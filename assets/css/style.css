@@ -153,14 +153,6 @@ nav, section, footer { position: relative; z-index: 2; }
 }
 .nav-logo { text-decoration: none; display: flex; align-items: center; gap: 10px; }
 .nav-logo img { height: 44px; width: auto; display: block; }
-.logo-text {
-  font-family: var(--f-display);
-  font-size: 1.9rem;
-  letter-spacing: 3px;
-}
-.logo-dj    { color: var(--or); }
-.logo-kreo  { color: var(--text); }
-.logo-bass  { color: var(--or); }
 
 .nav-menu {
   display: flex;
@@ -1490,7 +1482,6 @@ input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1) sepia(
   .hero-buttons { flex-direction:column; align-items:center; }
   .about-stats { gap:16px; }
   .section-header { margin-bottom:40px; }
-  .hero-eras { gap:6px; }
   .quiz-card { padding: 28px 20px; }
   .quiz-question { font-size: 1.3rem; }
   .config-summary { padding: 20px; }

@@ -19,11 +19,9 @@ Site vitrine statique pour DJ KREOBASS, animateur professionnel en Centre-Val de
 - `assets/js/emailjs-config.js` — clés EmailJS pour l'envoi automatique des devis/factures (à remplacer)
 - `assets/js/business-info.js` — infos légales (SIRET, IBAN…) utilisées sur les PDF (à remplacer)
 - `firestore.rules` — règles de sécurité Firestore (à coller dans la console Firebase)
-- `data/data.json` — mixes, événements et tarifs (modifiable sans toucher au HTML)
-- `scripts/data_manager.py` — utilitaire CLI pour gérer `data.json` (`python scripts/data_manager.py`)
+- `data/data.json` — mixes et tarifs (modifiable sans toucher au HTML)
 - `manifest.json` / `admin-manifest.json` / `service-worker.js` — configuration PWA (site + admin,
   installables séparément sur mobile/desktop)
-- `assets/images/qrcode-djkreobass.png` — QR code pointant vers la démo en ligne
 
 ## Configurateur de tarifs ("Composez votre soirée")
 
