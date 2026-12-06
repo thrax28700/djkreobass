@@ -677,7 +677,7 @@ function animateCounter(el, target) {
   const timer = setInterval(() => {
     current += step;
     if (current >= target) { current = target; clearInterval(timer); }
-    el.textContent = current + (target >= 100 ? '+' : '');
+    el.textContent = current + '+';
   }, 25);
 }
 
