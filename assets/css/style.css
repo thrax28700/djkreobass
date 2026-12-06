@@ -1464,3 +1464,21 @@ img { -webkit-user-drag: none; }
 .legal-page ul { list-style: disc; padding-left: 22px; }
 .legal-page a { color: var(--or); text-decoration: underline; text-underline-offset: 3px; }
 .legal-page .to-fill { color: var(--party); font-weight: 600; }
+
+/* Crédit ARTNumérique : discret, plus lumineux au survol */
+.footer-credit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: fit-content;
+  margin: 14px auto 0;
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  color: var(--text3);
+  opacity: 0.6;
+  transition: opacity .4s ease;
+}
+.footer-credit img { height: 18px; width: auto; filter: saturate(0.6) brightness(0.85); transition: filter .4s ease; }
+.footer-credit:hover, .footer-credit:focus-visible { opacity: 1; }
+.footer-credit:hover img, .footer-credit:focus-visible img { filter: none; }
