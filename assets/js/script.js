@@ -153,8 +153,20 @@ function renderDjConsole(mixes) {
   initDeckAudioElement('b');
 
   const playable = djTracks.map((m, i) => i).filter(i => isPlayableTrack(djTracks[i]));
-  if (playable[0] !== undefined) loadDeck('a', playable[0], false);
-  if (playable[1] !== undefined) loadDeck('b', playable[1], false);
+  if (playable[0] !== undefined) cueDeck('a', playable[0]);
+  if (playable[1] !== undefined) cueDeck('b', playable[1]);
+}
+
+function cueDeck(deck, index) {
+  const state = deckState[deck];
+  state.trackIndex = index;
+  const trackLabel = document.getElementById(state.trackLabelId);
+  if (trackLabel) trackLabel.textContent = djTracks[index].title;
+  document.querySelectorAll(`.dj-load-btn[data-deck="${deck}"]`).forEach(btn => {
+    btn.classList.toggle('loaded', Number(btn.dataset.index) === index);
+  });
+  const btn = document.getElementById(state.playBtnId);
+  if (btn) btn.disabled = false;
 }
 
 function initDeckAudioElement(deck) {
@@ -170,6 +182,21 @@ function initDeckAudioElement(deck) {
     if (btn) btn.disabled = false;
     audio.volume = getDeckVolume(deck) / 100;
   });
+}
+
+let soundcloudApi = null;
+function loadSoundcloudApi() {
+  if (window.SC) return Promise.resolve();
+  if (!soundcloudApi) {
+    soundcloudApi = new Promise(resolve => {
+      const script = document.createElement('script');
+      script.src = 'https://w.soundcloud.com/player/api.js';
+      script.onload = resolve;
+      script.onerror = resolve;
+      document.head.appendChild(script);
+    });
+  }
+  return soundcloudApi;
 }
 
 function loadDeck(deck, index, autoplay = true) {
@@ -222,12 +249,16 @@ function loadDeck(deck, index, autoplay = true) {
     state.widget.load(mix.soundcloud_url, { callback: () => { if (autoplay) state.widget.play(); } });
   } else {
     iframe.src = url;
-    iframe.addEventListener('load', bindWidgetEvents, { once: true });
+    iframe.addEventListener('load', () => loadSoundcloudApi().then(bindWidgetEvents), { once: true });
   }
 }
 
 function toggleDeck(deck) {
   const state = deckState[deck];
+  if (!state.kind) {
+    if (state.trackIndex >= 0) loadDeck(deck, state.trackIndex);
+    return;
+  }
   if (state.kind === 'local') {
     const audio = document.getElementById(state.audioId);
     if (!audio?.src) return;
@@ -650,116 +681,62 @@ function animateCounter(el, target) {
   }, 25);
 }
 
-(function initVenueFieldToggle() {
-  const select = document.getElementById('event_type');
-  const group  = document.getElementById('venue_name_group');
-  if (!select || !group) return;
-  const sync = () => { group.hidden = select.value !== 'bar'; };
-  select.addEventListener('change', sync);
-  sync();
-})();
-
 (function initContactForm() {
-  const form    = document.getElementById('contact-form');
-  const success = document.getElementById('form-success');
-  const calEl   = document.getElementById('booking-calendar');
+  const form = document.getElementById('contact-form');
   if (!form) return;
 
-  function showResult(message, isError) {
-    success.textContent = message;
-    success.style.color = isError ? '#E05C2A' : '';
-    success.hidden = false;
-  }
+  const WHATSAPP = '33666359065';
+  const EMAIL    = 'deejaykreobass@gmail.com';
+  let channel = 'whatsapp';
 
-  form.addEventListener('submit', async e => {
+  form.querySelectorAll('[data-channel]').forEach(btn => {
+    btn.addEventListener('click', () => { channel = btn.dataset.channel; });
+  });
+
+  form.addEventListener('submit', e => {
     e.preventDefault();
 
     const name    = form.querySelector('#name');
-    const email   = form.querySelector('#email');
     const message = form.querySelector('#message');
-    const eventType = form.querySelector('#event_type');
-    let valid = true;
-
-    [name, email, message].forEach(field => {
-      field.style.borderColor = '';
-      if (!field.value.trim()) {
-        field.style.borderColor = '#CC5500';
-        valid = false;
-      }
+    let firstInvalid = null;
+    [name, message].forEach(field => {
+      const bad = !field.value.trim();
+      field.classList.toggle('field-error', bad);
+      field.setAttribute('aria-invalid', String(bad));
+      if (bad && !firstInvalid) firstInvalid = field;
     });
+    if (firstInvalid) { firstInvalid.focus(); return; }
 
-    if (email.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
-      email.style.borderColor = '#CC5500';
-      valid = false;
-    }
+    const select = form.querySelector('#event_type');
+    const date   = form.querySelector('#event_date').value;
+    const venue  = form.querySelector('#venue_name').value.trim();
+    const details = [
+      `Nom : ${name.value.trim()}`,
+      select.value && `Événement : ${select.options[select.selectedIndex].text}`,
+      date && `Date : ${date.split('-').reverse().join('/')}`,
+      venue && `Lieu : ${venue}`,
+    ].filter(Boolean);
+    const text = [
+      'Bonjour DJ KREOBASS,',
+      'Je souhaite recevoir un devis.',
+      '',
+      ...details,
+      '',
+      message.value.trim(),
+    ].join('\n');
 
-    const firebaseReady = window.FIREBASE_READY && window.Booking;
-    let dateValue = form.querySelector('#event_date')?.value || '';
-    calEl?.classList.remove('cal-error');
+    const url = channel === 'email'
+      ? `mailto:${EMAIL}?subject=${encodeURIComponent('Demande de devis - ' + name.value.trim())}&body=${encodeURIComponent(text)}`
+      : `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 
-    if (firebaseReady) {
-      dateValue = window.Booking.getSelectedDate();
-      if (!dateValue) {
-        calEl?.classList.add('cal-error');
-        valid = false;
-      }
-    }
+    if (channel === 'email') window.location.href = url;
+    else window.open(url, '_blank', 'noopener');
+  });
 
-    if (!valid) {
-      const firstInvalid = form.querySelector('[style*="CC5500"]');
-      firstInvalid?.focus() || calEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return;
-    }
-
-    const btn = form.querySelector('button[type="submit"]');
-    const originalLabel = btn.innerHTML;
-    btn.disabled = true;
-    btn.textContent = 'Envoi en cours…';
-
-    try {
-      if (firebaseReady) {
-        try {
-          await window.Booking.createBooking({
-            name: name.value,
-            email: email.value,
-            phone: '',
-            eventType: eventType.value,
-            date: dateValue,
-            message: message.value,
-            venueName: eventType.value === 'bar' ? (form.querySelector('#venue_name')?.value.trim() || '') : '',
-          });
-        } catch (bookingErr) {
-          if (bookingErr.message === 'date-taken') {
-            showResult('Cette date vient d’être réservée par quelqu’un d’autre — merci de choisir une autre date dans le calendrier.', true);
-            return;
-          }
-          throw bookingErr;
-        }
-      }
-
-      try {
-        await fetch(form.action, {
-          method: 'POST',
-          body: new FormData(form),
-          headers: { Accept: 'application/json' },
-        });
-      } catch (notifyErr) {
-        console.error('Notification email non envoyée :', notifyErr);
-      }
-
-      showResult(
-        firebaseReady
-          ? `Merci ${name.value} ! Ta demande pour le ${dateValue.split('-').reverse().join('/')} est enregistrée et en attente de confirmation. DJ KREOBASS te répondra très bientôt.`
-          : `Merci ${name.value} ! Votre demande a bien été envoyée. DJ KREOBASS vous répondra très bientôt.`,
-        false
-      );
-      form.reset();
-    } catch (err) {
-      showResult("Une erreur est survenue lors de l'envoi. Merci de réessayer ou de contacter DJ KREOBASS directement via Facebook.", true);
-      console.error(err);
-    } finally {
-      btn.disabled = false;
-      btn.innerHTML = originalLabel;
+  form.addEventListener('input', e => {
+    if (e.target.classList.contains('field-error') && e.target.value.trim()) {
+      e.target.classList.remove('field-error');
+      e.target.setAttribute('aria-invalid', 'false');
     }
   });
 })();
@@ -772,73 +749,19 @@ if ('serviceWorker' in navigator) {
   });
 }
 
-(function protectContent() {
-  document.documentElement.classList.add('protected');
-  const editable = el => el && el.closest && el.closest('input, textarea, select, [contenteditable="true"]');
-  let toast = null;
-  let hideTimer = null;
-
-  function warn() {
-    if (!toast) {
-      toast = document.createElement('div');
-      toast.className = 'copy-warning';
-      toast.setAttribute('role', 'alert');
-      toast.innerHTML = `
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-        <div>
-          <strong>Contenu protégé</strong>
-          <span>© DJ KREOBASS. Toute reproduction est interdite.</span>
-        </div>`;
-      document.body.appendChild(toast);
-    }
-    toast.classList.remove('show');
-    void toast.offsetWidth;
-    toast.classList.add('show');
-    clearTimeout(hideTimer);
-    hideTimer = setTimeout(() => toast.classList.remove('show'), 2600);
-  }
-
+(function protectImages() {
   document.addEventListener('contextmenu', e => {
-    if (editable(e.target)) return;
-    e.preventDefault();
-    warn();
+    if (e.target.tagName === 'IMG') e.preventDefault();
   });
-  document.addEventListener('dragstart', e => {
-    if (e.target.tagName === 'IMG' || e.target.tagName === 'VIDEO') {
-      e.preventDefault();
-      warn();
-    }
-  });
-  document.addEventListener('copy', e => {
-    if (editable(e.target)) return;
-    e.preventDefault();
-    warn();
-  });
-  document.addEventListener('keydown', e => {
-    const key = (e.key || '').toLowerCase();
-    const mod = e.ctrlKey || e.metaKey;
-    if (e.key === 'F12'
-      || (mod && ['u', 's', 'p'].includes(key))
-      || (mod && e.shiftKey && ['i', 'j', 'c'].includes(key))) {
-      e.preventDefault();
-      warn();
-    }
-  });
-  document.addEventListener('keyup', e => {
-    if (e.key !== 'PrintScreen') return;
-    if (navigator.clipboard) navigator.clipboard.writeText('').catch(() => {});
-    document.body.classList.add('screen-shield');
-    setTimeout(() => document.body.classList.remove('screen-shield'), 1500);
-    warn();
-  });
-  window.addEventListener('blur', () => document.body.classList.add('screen-shield'));
-  window.addEventListener('focus', () => document.body.classList.remove('screen-shield'));
-  document.addEventListener('visibilitychange', () => {
-    document.body.classList.toggle('screen-shield', document.hidden);
-  });
+})();
 
-  document.querySelectorAll('video').forEach(v => {
-    v.setAttribute('controlsList', 'nodownload');
-    v.disablePictureInPicture = true;
-  });
+(function initIntroDrop() {
+  const btn  = document.getElementById('hero-listen');
+  const drop = document.getElementById('intro-drop');
+  if (!btn || !drop) return;
+  btn.addEventListener('click', () => {
+    drop.currentTime = 0;
+    const p = drop.play();
+    if (p) p.catch(() => {});
+  }, { once: true });
 })();

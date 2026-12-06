@@ -50,6 +50,6 @@ User-agent: Wget
 Disallow: /
 
 User-agent: *
-Disallow: /admin.html
-Disallow: /devis.html
 Allow: /
+
+Sitemap: https://thrax28700.github.io/djkreobass/sitemap.xml

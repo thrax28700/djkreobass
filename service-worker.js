@@ -1,24 +1,17 @@
 'use strict';
 
-const CACHE_NAME = 'djkreobass-v8';
+const CACHE_NAME = 'djkreobass-v9';
 const PRECACHE_URLS = [
   './',
   './index.html',
-  './admin.html',
-  './devis.html',
   './manifest.json',
-  './admin-manifest.json',
   './assets/css/style.css',
-  './assets/css/admin.css',
-  './assets/css/devis.css',
   './assets/js/script.js',
-  './assets/js/firebase-config.js',
-  './assets/js/business-info.js',
-  './assets/js/emailjs-config.js',
-  './assets/js/pdf-generator.js',
+  './assets/fonts/anton-latin.woff2',
+  './assets/fonts/archivo-latin.woff2',
   './data/data.json',
   './assets/images/logo.png',
-  './assets/images/hero.png',
+  './assets/images/hero.jpg',
   './assets/images/icons/icon-192.png',
   './assets/images/icons/icon-512.png',
 ];

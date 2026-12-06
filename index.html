@@ -5,11 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>DJ KREOBASS | DJ animateur à Chartres, Centre-Val de Loire</title>
   <meta name="description" content="DJ KREOBASS, DJ polyvalent « all styles », des années 80 à aujourd'hui. Mariages, anniversaires, séminaires, soirées bars &amp; guinguettes à Chartres, Eure-et-Loir et Sarthe.">
-  <meta name="keywords"    content="DJ Kreobass, DJ Chartres, DJ Eure-et-Loir, DJ Sarthe, DJ mariage, DJ anniversaire, DJ entreprise, animateur soirée, all styles">
+  <link rel="canonical" href="https://thrax28700.github.io/djkreobass/">
+  <meta property="og:type"        content="website">
+  <meta property="og:locale"      content="fr_FR">
+  <meta property="og:site_name"   content="DJ KREOBASS">
+  <meta property="og:url"         content="https://thrax28700.github.io/djkreobass/">
   <meta property="og:title"       content="DJ KREOBASS | DJ animateur à Chartres, Centre-Val de Loire">
   <meta property="og:description" content="DJ polyvalent « all styles », des années 80 à aujourd'hui. Mariages, anniversaires, séminaires, soirées.">
-  <meta property="og:type"        content="website">
-  <meta property="og:image"       content="assets/images/hero.png">
+  <meta property="og:image"       content="https://thrax28700.github.io/djkreobass/assets/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card"       content="summary_large_image">
   <meta name="robots" content="index, follow, noai, noimageai">
   <meta name="copyright" content="DJ KREOBASS">
   <meta name="theme-color" content="#050504">
@@ -19,35 +25,36 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/images/icons/icon-180.png">
 
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/images/hero.jpg" as="image">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": "https://thrax28700.github.io/djkreobass/#dj",
+    "name": "DJ KREOBASS",
+    "description": "DJ animateur « all styles », des années 80 à aujourd'hui : mariages, anniversaires, séminaires, soirées bars et guinguettes.",
+    "url": "https://thrax28700.github.io/djkreobass/",
+    "image": "https://thrax28700.github.io/djkreobass/assets/images/og-image.jpg",
+    "logo": "https://thrax28700.github.io/djkreobass/assets/images/logo.png",
+    "telephone": "+33666359065",
+    "email": "deejaykreobass@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Chartres", "postalCode": "28000", "addressRegion": "Centre-Val de Loire", "addressCountry": "FR" },
+    "areaServed": ["Chartres", "Eure-et-Loir", "Sarthe", "Centre-Val de Loire"],
+    "sameAs": ["https://www.facebook.com/Deejaykreobass/"]
+  }
+  </script>
 </head>
 <body>
 
-  <audio id="intro-drop" src="assets/audio/intro-drop.mp3" preload="auto"></audio>
-  <script>
-    (function () {
-      var drop = document.getElementById('intro-drop');
-      if (!drop) return;
-      var attempt = drop.play();
-      if (attempt && typeof attempt.catch === 'function') {
-        attempt.catch(function () {
-          var events = ['pointerdown', 'keydown', 'touchstart'];
-          var trigger = function () {
-            drop.play().catch(function () {});
-            events.forEach(function (ev) { document.removeEventListener(ev, trigger); });
-          };
-          events.forEach(function (ev) { document.addEventListener(ev, trigger, { once: true }); });
-        });
-      }
-    })();
-  </script>
+  <audio id="intro-drop" src="assets/audio/intro-drop.mp3" preload="none"></audio>
 
   <nav class="navbar" id="navbar" aria-label="Navigation principale">
     <div class="nav-container">
       <a href="#home" class="nav-logo" aria-label="DJ KREOBASS, accueil">
-        <img src="assets/images/logo.png" alt="Logo DJ KREOBASS">
+        <img src="assets/images/logo.png" alt="Logo DJ KREOBASS" width="240" height="223">
       </a>
       <ul class="nav-menu" id="nav-menu">
         <li><a href="#home"    class="nav-link">Accueil</a></li>
@@ -77,23 +84,13 @@
       </h1>
       <p class="hero-desc">Animateur · All styles · Des années 80 à aujourd'hui</p>
       <div class="hero-buttons">
-        <a href="#mixes"   class="btn btn-primary">Écouter les mixes</a>
+        <a href="#mixes"   class="btn btn-primary" id="hero-listen">Écouter les mixes</a>
         <a href="#contact" class="btn btn-outline">Demander un devis</a>
       </div>
       <div class="hero-socials">
         <a href="https://www.facebook.com/Deejaykreobass/" class="social-link" title="Facebook" aria-label="Facebook" rel="noopener" target="_blank">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-          </svg>
-        </a>
-        <a href="#" class="social-link" title="TikTok" aria-label="TikTok" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M16.5 2h-3v13.5a2.5 2.5 0 1 1-2.5-2.5c.17 0 .34.02.5.05V9.9a5.5 5.5 0 1 0 5 5.48V9.8a7 7 0 0 0 4 1.25V8a4.5 4.5 0 0 1-4-4.4z"/>
-          </svg>
-        </a>
-        <a href="#" class="social-link" title="YouTube" aria-label="YouTube" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
           </svg>
         </a>
       </div>
@@ -112,7 +109,7 @@
       <div class="about-grid">
         <div class="about-image">
           <div class="about-img-placeholder">
-            <img src="assets/images/hero.png" alt="DJ KREOBASS aux platines">
+            <img src="assets/images/hero.jpg" alt="DJ KREOBASS aux platines" width="1855" height="1089" loading="lazy">
           </div>
           <div class="about-badge">
             <span class="badge-number">10+</span>
@@ -354,7 +351,6 @@
       <div class="section-header">
         <h2 class="section-title" id="contact-title">Demander un devis</h2>
       </div>
-      <div class="alert alert-success" role="alert" id="form-success" hidden></div>
       <div class="contact-grid">
         <div class="contact-info">
           <h3>On en parle ?</h3>
@@ -395,54 +391,49 @@
             </div>
           </div>
         </div>
-        <form class="contact-form" id="contact-form" novalidate
-              action="https://formspree.io/f/VOTRE_ID_FORMSPREE" method="POST">
+        <form class="contact-form" id="contact-form" novalidate>
           <div class="form-row">
             <div class="form-group">
-              <label for="name">Nom complet <abbr title="requis">*</abbr></label>
+              <label for="name">Nom <abbr title="requis">*</abbr></label>
               <input type="text" id="name" name="name" required placeholder="Votre nom" autocomplete="name" maxlength="100">
             </div>
             <div class="form-group">
-              <label for="email">Email <abbr title="requis">*</abbr></label>
-              <input type="email" id="email" name="_replyto" required placeholder="votre@email.com" autocomplete="email" maxlength="150">
+              <label for="event_type">Type d'événement</label>
+              <select id="event_type" name="event_type">
+                <option value="">Sélectionner…</option>
+                <option value="wedding">Mariage</option>
+                <option value="birthday">Anniversaire</option>
+                <option value="corporate">Séminaire / Entreprise</option>
+                <option value="bar">Soirée Bar / Guinguette</option>
+                <option value="other">Autre</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="event_date">Date souhaitée</label>
+              <input type="date" id="event_date" name="event_date">
+            </div>
+            <div class="form-group">
+              <label for="venue_name">Lieu / ville</label>
+              <input type="text" id="venue_name" name="venue_name" placeholder="Ex : salle des fêtes, Chartres" maxlength="120" autocomplete="address-level2">
             </div>
           </div>
           <div class="form-group">
-            <label for="event_type">Type d'événement</label>
-            <select id="event_type" name="event_type">
-              <option value="">Sélectionner…</option>
-              <option value="wedding">Mariage</option>
-              <option value="birthday">Anniversaire</option>
-              <option value="corporate">Séminaire / Entreprise</option>
-              <option value="bar">Soirée Bar / Guinguette</option>
-              <option value="other">Autre</option>
-            </select>
+            <label for="message">Votre projet <abbr title="requis">*</abbr></label>
+            <textarea id="message" name="message" rows="5" required placeholder="Nombre d'invités, ambiance souhaitée, horaires…" maxlength="2000"></textarea>
           </div>
-          <div class="form-group" id="venue_name_group" hidden>
-            <label for="venue_name">Nom du lieu</label>
-            <input type="text" id="venue_name" name="venue_name" placeholder="Ex : Chope et Compagnie, Chartres" maxlength="120">
+          <p class="form-note">Votre demande s'ouvre dans WhatsApp ou dans votre messagerie, prête à envoyer. Rien n'est enregistré sur ce site.</p>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" data-channel="whatsapp">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.288.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.892 6.994c-.003 5.45-4.437 9.884-9.884 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413"/></svg>
+              Par WhatsApp
+            </button>
+            <button type="submit" class="btn btn-outline" data-channel="email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              Par e-mail
+            </button>
           </div>
-          <div class="form-group">
-            <label>Date souhaitée</label>
-            <div class="booking-calendar" id="booking-calendar">
-              <div class="cal-unavailable">Chargement du calendrier…</div>
-            </div>
-          </div>
-          <div class="form-group" id="event_date_group" hidden>
-            <label for="event_date">Date souhaitée (saisie manuelle)</label>
-            <input type="date" id="event_date" name="event_date">
-          </div>
-          <div class="form-group">
-            <label for="message">Message <abbr title="requis">*</abbr></label>
-            <textarea id="message" name="message" rows="5" required placeholder="Décrivez votre événement, lieu, nombre de personnes, ambiance souhaitée…" maxlength="2000"></textarea>
-          </div>
-          <input type="text" name="_gotcha" class="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button type="submit" class="btn btn-primary btn-full">
-            Envoyer la demande
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
-            </svg>
-          </button>
         </form>
       </div>
     </div>
@@ -452,7 +443,7 @@
     <div class="container">
       <div class="footer-content">
         <div class="footer-brand">
-          <img src="assets/images/logo.png" alt="Logo DJ KREOBASS">
+          <img src="assets/images/logo.png" alt="Logo DJ KREOBASS" width="240" height="223">
           <p>DJ animateur · Chartres, Eure-et-Loir</p>
         </div>
         <nav class="footer-links" aria-label="Navigation secondaire">
@@ -468,20 +459,12 @@
               <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
             </svg>
           </a>
-          <a href="#" class="social-link" title="TikTok" aria-label="TikTok" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M16.5 2h-3v13.5a2.5 2.5 0 1 1-2.5-2.5c.17 0 .34.02.5.05V9.9a5.5 5.5 0 1 0 5 5.48V9.8a7 7 0 0 0 4 1.25V8a4.5 4.5 0 0 1-4-4.4z"/>
-            </svg>
-          </a>
-          <a href="#" class="social-link" title="YouTube" aria-label="YouTube" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-            </svg>
-          </a>
         </div>
       </div>
       <p class="footer-bottom">
-        &copy; <span id="footer-year"></span> DJ KREOBASS. Tous droits réservés. Reproduction interdite.
+        &copy; <span id="footer-year"></span> DJ KREOBASS. Tous droits réservés.
+        · <a href="mentions-legales.html">Mentions légales</a>
+        · <a href="confidentialite.html">Confidentialité</a>
       </p>
     </div>
   </footer>
@@ -507,9 +490,6 @@
     </div>
   </div>
 
-  <script src="assets/js/firebase-config.js"></script>
-  <script type="module" src="assets/js/booking.js"></script>
-  <script src="https://w.soundcloud.com/player/api.js"></script>
   <script src="assets/js/script.js"></script>
 </body>
 </html>
