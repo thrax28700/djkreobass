@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'djkreobass-v13';
+const CACHE_NAME = 'djkreobass-v14';
 const PRECACHE_URLS = [
   './',
   './index.html',
