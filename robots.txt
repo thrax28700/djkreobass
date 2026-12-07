@@ -52,4 +52,4 @@ Disallow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://thrax28700.github.io/djkreobass/sitemap.xml
+Sitemap: https://kreobass.fr/sitemap.xml

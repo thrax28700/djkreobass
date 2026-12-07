@@ -686,7 +686,7 @@ function animateCounter(el, target) {
   if (!form) return;
 
   const WHATSAPP = '33666359065';
-  const EMAIL    = 'deejaykreobass@gmail.com';
+  const EMAIL    = 'contact@kreobass.fr';
   let channel = 'whatsapp';
 
   form.querySelectorAll('[data-channel]').forEach(btn => {

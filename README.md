@@ -31,6 +31,5 @@ Le numéro et l'adresse e-mail sont définis en haut de `initContactForm` dans `
 
 ## Nom de domaine
 
-Si un nom de domaine est acheté, remplacer `https://thrax28700.github.io/djkreobass/` par la nouvelle adresse dans
-`index.html` (balises `canonical`, `og:` et données structurées), `mentions-legales.html`, `confidentialite.html`,
-`sitemap.xml` et `robots.txt`, puis ajouter le domaine dans Settings → Pages du dépôt GitHub.
+Le site est servi sur https://kreobass.fr (fichier `CNAME`). Le domaine et l'adresse contact@kreobass.fr sont gérés chez Hostinger ;
+les DNS du domaine pointent vers GitHub Pages.
