@@ -756,12 +756,16 @@ if ('serviceWorker' in navigator) {
 })();
 
 (function initIntroDrop() {
-  const btn  = document.getElementById('hero-listen');
   const drop = document.getElementById('intro-drop');
-  if (!btn || !drop) return;
-  btn.addEventListener('click', () => {
-    drop.currentTime = 0;
+  if (!drop) return;
+  const events = ['pointerdown', 'keydown', 'touchstart'];
+  let played = false;
+  const play = () => {
+    if (played) return;
     const p = drop.play();
-    if (p) p.catch(() => {});
-  }, { once: true });
+    if (p) p.then(() => { played = true; stop(); }).catch(() => {});
+  };
+  const stop = () => events.forEach(ev => document.removeEventListener(ev, play));
+  events.forEach(ev => document.addEventListener(ev, play));
+  play();
 })();
