@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'djkreobass-v12';
+const CACHE_NAME = 'djkreobass-v13';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -36,7 +36,7 @@ self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
 
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: 'no-cache' })
       .then(response => {
         if (response && response.status === 200 && response.type === 'basic') {
           const clone = response.clone();
